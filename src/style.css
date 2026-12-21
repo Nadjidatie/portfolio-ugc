@@ -66,6 +66,8 @@ h1 { font-size: calc(107 * var(--u)); text-transform: uppercase; letter-spacing:
 .insta:hover { scale: 1.08; }
 .fleche { position: absolute; left: calc(414 * var(--u)); top: calc(412 * var(--u)); width: calc(138 * var(--u)); color: #b04400; }
 .themes { position: absolute; left: calc(38 * var(--u)); top: calc(702 * var(--u)); display: flex; gap: calc(28 * var(--u)); font-weight: 700; font-size: calc(30 * var(--u)); line-height: 1.25; color: var(--bordeaux); letter-spacing: -.02em; }
+.themes a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; text-decoration-color: rgb(122 0 0 / .4); }
+.themes a:hover { text-decoration-color: currentColor; }
 .telephone-accueil { position: absolute; left: calc(571 * var(--u)); top: calc(290 * var(--u)); width: calc(196 * var(--u)); }
 
 /* Téléphones */
@@ -116,7 +118,7 @@ h1 { font-size: calc(107 * var(--u)); text-transform: uppercase; letter-spacing:
 
 /* 3 · Vidéos */
 .rangee { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(44px, 5vw, 64px) clamp(28px, 5vw, 90px); margin-top: clamp(32px, 5vh, 56px); }
-.rangee li { width: clamp(270px, 23vw, 350px); }
+.rangee li { width: clamp(270px, 23vw, 350px); scroll-margin-top: 200px; }
 .rangee h3 { margin-bottom: 16px; text-align: center; font-size: clamp(19px, 1.6vw, 24px); font-weight: 700; color: var(--bordeaux); }
 
 /* 4 · Photos */
@@ -148,7 +150,7 @@ figcaption span { display: block; font-size: 14px; }
   h1 { font-size: 13.4cqw; }
   .metier { font-size: clamp(25px, 7cqw, 50px); margin-top: 4px; }
   .accueil .bouton { margin-top: 26px; }
-  .themes { flex-wrap: wrap; padding-right: 76px; gap: 2px 16px; margin-top: 26px; font-size: 20px; }
+  .themes { flex-wrap: wrap; align-items: baseline; padding-right: 76px; gap: 2px 16px; margin-top: 26px; font-size: 20px; }
   .telephone.telephone-accueil, .fleche { display: none; }
   .accueil .contenu { position: relative; }
   .insta { left: auto; top: auto; right: 0; bottom: 0; width: 58px; }
@@ -175,6 +177,7 @@ figcaption span { display: block; font-size: 14px; }
   /* on fait glisser les vidéos avec le doigt */
   .rangee { flex-wrap: nowrap; justify-content: flex-start; gap: 20px; margin-inline: calc(var(--marge) * -1); padding: 0 12vw 40px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .rangee::-webkit-scrollbar { display: none; }
+  .themes a { display: inline-block; padding-block: 7px; }
   .rangee li { flex: 0 0 76vw; max-width: 340px; scroll-snap-align: center; }
   .telephone { border-width: 9px; border-radius: 42px; }
   .grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }

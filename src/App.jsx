@@ -5,6 +5,8 @@ import { Fleche, Fleur, Icone, Insta, Lecture, Mail, Revoir, Son } from './Icone
 const numero = (i) => String(i + 1).padStart(2, '0')
 // le « · » reste collé au mot qui le précède
 const joli = (t) => t.replaceAll(' · ', '\u00a0· ')
+// un thème de l'accueil mène à la première vidéo qui porte la même légende
+const videoDuTheme = (t) => videos.liste.findIndex((v) => v.legende.toLowerCase() === t.toLowerCase())
 const photo = (f) => `./photos/${f}`
 const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -151,7 +153,10 @@ function Accueil() {
         <a className="bouton" href="#contact">{accueil.bouton}</a>
         <Fleche />
         {contact.instagram && <a className="insta" href={contact.instagram} target="_blank" rel="noopener noreferrer" aria-label="Mon Instagram"><Insta /></a>}
-        <ul className="themes">{accueil.themes.map((t) => <li key={t}>{t}.</li>)}</ul>
+        <ul className="themes">{accueil.themes.map((t) => {
+          const i = videoDuTheme(t)
+          return <li key={t}>{i < 0 ? `${t}.` : <a href={`#video-${i + 1}`}>{t}.</a>}</li>
+        })}</ul>
       </div>
       <div className="telephone telephone-accueil"><img src={photo(accueil.apercu)} alt="Aperçu de mon compte Instagram nyx.l23" /></div>
       <div className="cadre cadre-accueil"><img src={photo(accueil.photo)} alt="Nadjidatie en chemise rayée bleue, téléphone à la main" fetchPriority="high" /></div>
@@ -186,7 +191,7 @@ function Videos() {
         <h2 className="monte">{videos.titre}</h2>
         <ul className="rangee">
           {videos.liste.map((v, i) => (
-            <li className="monte" key={v.fichier}>
+            <li className="monte" id={`video-${i + 1}`} key={v.fichier}>
               <h3>{numero(i)} · {v.legende}</h3>
               <Telephone fichier={v.fichier} nom={`${numero(i)} ${v.legende}`} sonActif={son === i} onSon={(oui) => setSon((avant) => (oui ? i : avant === i ? null : avant))} />
             </li>
