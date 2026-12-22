@@ -48,7 +48,7 @@ export default {
   photos: {
     titre: 'Et quand l’image s’arrête.',
     chapitres: { produits: 'Produits', tenues: 'Tenues' },
-    ouvrir: 'Voir en grand', fermer: 'Fermer', suivante: 'Photo suivante', precedente: 'Photo précédente', galerie: 'Galerie de photos', geste: 'Faites glisser',
+    ouvrir: 'Voir en grand', fermer: 'Fermer', suivante: 'Photo suivante', precedente: 'Photo précédente', galerie: 'Galerie de photos',
     liste: {
       'parfum-cherry-crush': { titre: 'Cherry Crush, PS… (Primark)', alt: 'Flacon de parfum rouge et rose, une cerise posée à côté' },
       'serum-aromazone': { titre: 'Sérum cheveux · Aroma-Zone', alt: 'Deux flacons de sérum et une brosse de massage dans une lumière orangée' },
@@ -65,9 +65,9 @@ export default {
   apropos: {
     titre: 'Moi, c’est Nadjidatie.',
     textes: [
-      'J’ai 21 ans et je vis à Paris. Je termine un Bac+5 en informatique de gestion, et je me passionne pour le montage vidéo et le graphisme.',
+      'J’ai 21 ans et je vis à Paris. Je termine un Bac+5 en informatique de gestion. J’aime donner vie aux idées à travers des vidéos créatives et soignées.',
       'Je débute dans l’UGC, alors je soigne chaque détail : le fond, la lumière, le moment où la goutte tombe. Je choisis, je tourne, je monte et je livre moi-même.',
-      'La technologie fait aussi partie de ma façon de créer : j’automatise les tâches répétitives, de l’organisation au montage, pour garder mon temps pour l’image.',
+      'La technologie fait aussi partie de ma façon de créer. J’automatise les tâches répétitives, de l’organisation au montage, pour consacrer plus de temps aux idées, à la conception et à l’image.',
     ],
     alt: 'Portrait de Nadjidatie en col roulé noir',
     materiel: 'Dans mon studio, mes outils :',
@@ -85,7 +85,7 @@ export default {
     ],
   },
   faq: {
-    titre: 'Avant de m’écrire',
+    titre: 'Avant de commencer à créer',
     liste: [
       ['Puis-je vous envoyer un brief ou un script ?', 'Oui. Un brief précis, un script complet ou une simple idée, je pars de ce que vous avez. Si vous n’avez rien, je vous propose un concept.'],
       ['Faites-vous des vidéos sans montrer votre visage ?', 'Oui, et c’est ce que je fais le plus : des mains, des textures, des produits en gros plan. On décide ensemble de ce qui apparaît à l’image.'],

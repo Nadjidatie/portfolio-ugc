@@ -47,7 +47,7 @@ export default {
   photos: {
     titre: 'And when the picture holds still.',
     chapitres: { produits: 'Products', tenues: 'Outfits' },
-    ouvrir: 'View larger', fermer: 'Close', suivante: 'Next photo', precedente: 'Previous photo', galerie: 'Photo gallery', geste: 'Swipe',
+    ouvrir: 'View larger', fermer: 'Close', suivante: 'Next photo', precedente: 'Previous photo', galerie: 'Photo gallery',
     liste: {
       'parfum-cherry-crush': { titre: 'Cherry Crush, PS… (Primark)', alt: 'Red and pink perfume bottle with a cherry beside it' },
       'serum-aromazone': { titre: 'Hair serum · Aroma-Zone', alt: 'Two serum bottles and a scalp massager in orange light' },
@@ -64,9 +64,9 @@ export default {
   apropos: {
     titre: 'Hi, I’m Nadjidatie.',
     textes: [
-      'I’m 21 and I live in Paris. I’m finishing a five-year degree in business computing, and I love video editing and graphic design.',
+      'I’m 21 and I live in Paris. I’m finishing a five-year degree in business computing. I love bringing ideas to life through creative, carefully crafted videos.',
       'I’m new to UGC, so I care about every detail: the backdrop, the light, the moment the drop falls. I plan, shoot, edit and deliver everything myself.',
-      'Technology is part of how I create, too: I automate the repetitive tasks, from planning to editing, so my time goes into the image.',
+      'Technology is part of how I create, too. I automate the repetitive tasks, from planning to editing, to spend more time on ideas, concepts and visuals.',
     ],
     alt: 'Portrait of Nadjidatie in a black turtleneck',
     materiel: 'In my studio, my tools:',
@@ -84,7 +84,7 @@ export default {
     ],
   },
   faq: {
-    titre: 'Before you write',
+    titre: 'Before we start creating',
     liste: [
       ['Can I send you a brief or a script?', 'Yes. A detailed brief, a full script or just an idea, I’ll start from what you have. If you have nothing yet, I’ll suggest a concept.'],
       ['Do you make videos without showing your face?', 'Yes, and it’s most of what I do: hands, textures, products in close-up. We decide together what appears on screen.'],

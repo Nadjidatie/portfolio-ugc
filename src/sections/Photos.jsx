@@ -39,7 +39,7 @@ function Visionneuse({ index, setIndex }) {
   )
 }
 
-// Ordinateur : la galerie avance de côté quand on défile. Téléphone : on la fait glisser au doigt.
+// La galerie avance de côté quand on défile, sur ordinateur comme sur téléphone.
 export default function Photos() {
   const t = useTextes().photos
   const ref = useRef(null)
@@ -47,11 +47,10 @@ export default function Photos() {
   const rail = useRef(null)
   const large = useLarge()
   const statique = useCalme()
-  const epingle = large && !statique
+  const epingle = !statique
   const [index, setIndex] = useState(null)
 
   useAnim(ref, () => {
-    if (!large) return
     const course = () => rail.current.scrollWidth - innerWidth
     const taille = () => { piste.current.style.height = `${course() + innerHeight}px` }
     taille()
@@ -80,7 +79,7 @@ export default function Photos() {
       <div className="photos-piste" ref={piste}>
         <div className="photos-cadre">
           <ul className="photos-rail" ref={rail} onFocus={suivre} tabIndex={epingle ? undefined : 0} aria-label={t.galerie}>
-            <li className="photos-titre"><h2>{t.titre}</h2><p className="geste" aria-hidden="true">{t.geste}<Vers /></p></li>
+            <li className="photos-titre"><h2>{t.titre}</h2></li>
             {photos.map((p) => {
               if (p.chapitre) return <li className="chapitre" key={p.chapitre}><span>{t.chapitres[p.chapitre]}</span></li>
               const i = ++n
