@@ -42,7 +42,7 @@ export default {
       photo: { titre: 'Photo produit', texte: 'Des images composées autour de votre produit, avec un fond et une couleur choisis pour lui.' },
       unboxing: { titre: 'Unboxing', texte: 'Le carton, le papier, la première prise en main. Le moment où l’on découvre, filmé sans tricher.' },
       routine: { titre: 'Routine et tuto', texte: 'Votre produit à sa vraie place dans une journée, étape par étape, du premier geste au résultat.' },
-      lifestyle: { titre: 'Lifestyle et tech', texte: 'Un petit-déjeuner, une tenue, un objet du quotidien. C’est l’univers que je développe en ce moment.' },
+      lifestyle: { titre: 'Lifestyle et tech', texte: 'Un sac qu’on ouvre, des essentiels qu’on découvre : je filme vos produits comme on les vit, au quotidien.' },
     },
   },
   photos: {

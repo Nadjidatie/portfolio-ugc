@@ -41,7 +41,7 @@ export default {
       photo: { titre: 'Product photo', texte: 'Images composed around your product, with a backdrop and a colour picked for it.' },
       unboxing: { titre: 'Unboxing', texte: 'The box, the paper, the first touch. The moment of discovery, filmed as it happens.' },
       routine: { titre: 'Routine and how-to', texte: 'Your product in its real place in the day, step by step, from first touch to result.' },
-      lifestyle: { titre: 'Lifestyle and tech', texte: 'A breakfast, an outfit, an everyday object. This is the side of my work I’m growing right now.' },
+      lifestyle: { titre: 'Lifestyle and tech', texte: 'A bag opens, the essentials come out: I film your products the way people live with them, every day.' },
     },
   },
   photos: {
