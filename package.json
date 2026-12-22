@@ -10,8 +10,9 @@
     "optimiser": "node scripts/optimiser.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource/shrikhand": "^5.3.1",
+    "gsap": "^3.15.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

@@ -32,6 +32,7 @@ for (const f of fichiers) {
     let entree = source
     if (ext === '.heic') { entree = join(tmp, `${nom}.jpg`); lance('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '95', source, '--out', entree]) }
     await sharp(entree).rotate().resize(900, 1200, { fit: 'cover' }).webp({ quality: 82 }).toFile(sortie)
+    await sharp(entree).rotate().resize(1500, 2000, { fit: 'cover', withoutEnlargement: true }).webp({ quality: 82 }).toFile(`public/photos/grand/${nom}.webp`)
   } else {
     ffmpeg('-i', source, '-map', '0:v:0', '-map', '0:a:0?', '-map_metadata', '-1', '-vf', 'scale=720:-2:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '25', '-maxrate', '2800k', '-bufsize', '5600k', '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', sortie)
     const image = join(tmp, `${nom}.png`)

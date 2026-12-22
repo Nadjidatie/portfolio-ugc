@@ -1,7 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import '@fontsource/shrikhand/latin.css'
-import '@fontsource/shrikhand/latin-ext.css'
-import '@fontsource-variable/inter/index.css'
+import '@fontsource-variable/bricolage-grotesque/standard.css'
 import './style.css'
 import App from './App.jsx'
 
