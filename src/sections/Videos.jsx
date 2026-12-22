@@ -56,13 +56,13 @@ export default function Videos() {
         <div className="videos-plateau">
           {videos.map((v, i) => {
             const x = t.liste[v.id]
-            const nom = `${x.titre.replace('\n', ' ')}, ${x.produit}`
+            const nom = `${x.titre}, ${x.produit}`
             const actif = visible && (statique || scene === i)
             return (
               <article className="scene" key={v.id} inert={!statique && scene !== i} aria-label={nom}>
                 <div className={`scene-papier fond-${v.fond}`}>
                   <div className="scene-texte">
-                    <h3 className={`scene-titre${x.titre.includes('\n') ? ' double' : ''}`}>{x.titre}</h3>
+                    <h3 className="scene-titre">{x.titre}</h3>
                     <p className="produit">{x.produit}</p>
                     <p>{x.texte}</p>
                     <button type="button" className="bouton" aria-pressed={son === i} onClick={() => setSon(son === i ? null : i)}><Son actif={son === i} />{son === i ? t.couper : t.son}</button>

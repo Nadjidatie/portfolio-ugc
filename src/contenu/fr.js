@@ -28,7 +28,7 @@ export default {
       'beaute-levres': { titre: 'Beauté', produit: 'Huile à lèvres Rouge Grenade, Aroma-Zone', texte: 'Du flacon à la bouche, en très gros plan. Le produit et la brillance, rien d’autre.' },
       'unboxing-fonds': { titre: 'Unboxing', produit: 'Mes nouveaux fonds photo', texte: 'Du carton au premier plateau. Plusieurs couleurs, plusieurs ambiances.' },
       'haircare-serum-aromazone': { titre: 'Haircare', produit: 'Sérum cheveux Peptides et extrait de pois, Aroma-Zone', texte: 'Une goutte, un massage, une lumière chaude. Une vidéo calme pour un geste du soir.' },
-      'lifestyle-sac-marron': { titre: 'What’s in\nmy bag?', theme: 'Lifestyle & Tech', produit: 'Lifestyle & Tech', texte: 'Un sac marron qui me suit partout, et ce que j’y glisse le matin : l’ordinateur, le parfum, les écouteurs, un gloss. Une journée entière, objet par objet.' },
+      'lifestyle-sac-marron': { titre: 'Lifestyle', theme: 'Lifestyle & Tech', produit: 'What’s in my bag?', texte: 'Un sac marron qui me suit partout, et ce que j’y glisse le matin : l’ordinateur, le parfum, les écouteurs, un gloss. Une journée entière, objet par objet.' },
     },
     lecteur: { lire: 'Lire', pause: 'Mettre en pause', revoir: 'Revoir depuis le début', avancer: 'Avancer ou reculer', son: 'Activer le son', couper: 'Couper le son', volume: 'Volume' },
   },

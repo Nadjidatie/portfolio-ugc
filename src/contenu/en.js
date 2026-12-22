@@ -27,7 +27,7 @@ export default {
       'beaute-levres': { titre: 'Beauty', produit: 'Pomegranate red lip oil, Aroma-Zone', texte: 'From bottle to lips, in extreme close-up. Just the product and the shine.' },
       'unboxing-fonds': { titre: 'Unboxing', produit: 'My new photo backdrops', texte: 'From the box to the first set. More colours, more moods.' },
       'haircare-serum-aromazone': { titre: 'Haircare', produit: 'Peptide and pea extract hair serum, Aroma-Zone', texte: 'One drop, a scalp massage, warm light. A quiet video for an evening ritual.' },
-      'lifestyle-sac-marron': { titre: 'What’s in\nmy bag?', theme: 'Lifestyle & Tech', produit: 'Lifestyle & Tech', texte: 'A brown bag that goes everywhere with me, and what I slip into it each morning: laptop, perfume, earphones, a lip gloss. A whole day, one object at a time.' },
+      'lifestyle-sac-marron': { titre: 'Lifestyle', theme: 'Lifestyle & Tech', produit: 'What’s in my bag?', texte: 'A brown bag that goes everywhere with me, and what I slip into it each morning: laptop, perfume, earphones, a lip gloss. A whole day, one object at a time.' },
     },
     lecteur: { lire: 'Play', pause: 'Pause', revoir: 'Watch from the start', avancer: 'Seek', son: 'Turn sound on', couper: 'Mute', volume: 'Volume' },
   },

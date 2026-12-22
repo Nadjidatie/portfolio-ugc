@@ -117,7 +117,6 @@ section[id], .ancre { scroll-margin-top: 0; }
 .scene-texte p { max-width: 25em; }
 .scene-texte .bouton { margin-top: 10px; }
 .scene-titre { font: 400 min(18.4cqw, 230px)/1 var(--signature); letter-spacing: -.02em; margin: 0 0 .12em -.03em; }
-.scene-titre.double { font-size: min(19cqw, 200px); line-height: .98; white-space: pre-line; }
 .produit { font-size: 1.3em; font-weight: 680; line-height: 1.25; }
 .scene-video { height: min(86vh, 900px); aspect-ratio: 9 / 16; }
 .lecteur { position: relative; height: 100%; overflow: hidden; background: var(--prune); }
@@ -311,7 +310,6 @@ figcaption span { font-size: .9em; }
   .scene-papier, .scene:nth-of-type(even) .scene-papier { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 22px var(--bord) 18px; justify-items: center; }
   .scene-texte { display: contents; }
   .scene-titre { order: 0; justify-self: start; font-size: min(17.4vw, 11svh); margin: 0; }
-  .scene-titre.double { font-size: min(9.2vw, 7svh); white-space: nowrap; }
   .scene-video { order: 1; height: 100%; max-width: 100%; }
   .scene:nth-of-type(even) .scene-video { order: 1; }
   .scene-texte p { order: 2; justify-self: start; max-width: 32em; font-size: 16px; line-height: 1.4; }
