@@ -285,6 +285,12 @@ figcaption span { font-size: .9em; }
 .paraphe { width: min(62vw, 88vh, 980px); height: auto; margin: 3vh auto 2vh; }
 .pied-bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; align-items: center; font-size: 16px; }
 
+/* ── Musique de fond ── */
+.musique { position: fixed; z-index: 15; right: max(4px, calc(var(--bord) / 2 - 18px)); bottom: 14px; width: 36px; height: 36px; padding: 8px; background: var(--platre); color: var(--prune); transition: background-color .3s, color .3s; }
+.musique::before { content: ''; position: absolute; inset: -4px; }
+.musique:hover { background: var(--prune); color: #fff6f2; }
+.musique:focus-visible { outline: 3px solid var(--platre); outline-offset: 0; box-shadow: 0 0 0 6px var(--prune); }
+
 /* Changement de langue : la nouvelle page se déroule par-dessus l'ancienne */
 ::view-transition-old(root) { animation: none; }
 ::view-transition-new(root) { animation: derouler .8s cubic-bezier(.7, 0, .2, 1); }

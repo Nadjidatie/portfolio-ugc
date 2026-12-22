@@ -54,3 +54,11 @@ Pense aussi au titre « Six vidéos, six fonds. »
 - `npm run optimiser` a besoin de ffmpeg pour les vidéos, et d'un Mac pour les photos HEIC. Pour remplacer un fichier du même nom : `npm run optimiser -- --remplacer`.
 - Le contenu de `a-optimiser` n'est jamais mis en ligne.
 - Chaque modification envoyée sur la branche `main` met le site public à jour.
+
+## Musique de fond
+
+`public/musique.m4a` vient de « Late Night R&B Song - Let Me Say It Tonight », d'OpenMindAudio, téléchargée sur Pixabay (n° 614321, licence de contenu Pixabay). Elle commence à 12,8 s et ses deux bouts sont en fondu pour que la boucle soit douce :
+
+`ffmpeg -ss 12.8 -t 158 -i chanson.mp3 -map 0:a:0 -af "afade=t=in:d=1.5,afade=t=out:st=155.5:d=2.5" -c:a aac -b:a 96k -movflags +faststart public/musique.m4a`
+
+Le volume se règle dans `src/musique.js` (`NIVEAU`).

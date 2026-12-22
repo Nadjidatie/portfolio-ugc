@@ -10,6 +10,7 @@ import Photos from './sections/Photos.jsx'
 import Apropos from './sections/Apropos.jsx'
 import Methode from './sections/Methode.jsx'
 import Faq from './sections/Faq.jsx'
+import Musique from './sections/Musique.jsx'
 import { Contact, Pied } from './sections/Contact.jsx'
 
 function Page() {
@@ -25,6 +26,7 @@ function Page() {
       <Entete />
       <main id="contenu"><Hero /><Univers /><Videos /><Services /><Photos /><Apropos /><Methode /><Faq /><Contact /></main>
       <Pied />
+      <Musique />
     </>
   )
 }

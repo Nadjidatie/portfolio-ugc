@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const nom = 'Nadjidatie'
-export const email = 'houssounynadjidatie@gmail.com'
+export const email = 'nadjidatie.ugc@gmail.com'
 export const instagram = 'https://www.instagram.com/nyx.l23/'
 export const pseudo = '@nyx.l23'
 

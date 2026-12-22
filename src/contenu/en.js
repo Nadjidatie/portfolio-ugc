@@ -6,6 +6,7 @@ export default {
   nav: {
     liens: { videos: 'Videos', services: 'Services', photos: 'Photos', apropos: 'About', contact: 'Contact' },
     accueil: 'Nadjidatie, back to the top', aller: 'Skip to content', menu: 'Menu', fermer: 'Close', principale: 'Main navigation', langue: 'Site language', bas: 'Footer navigation',
+    musique: 'Background music', lancerMusique: 'Play music', couperMusique: 'Mute music',
   },
   hero: {
     titre: 'UGC creator',

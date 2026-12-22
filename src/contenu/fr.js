@@ -6,6 +6,7 @@ export default {
   nav: {
     liens: { videos: 'Vidéos', services: 'Services', photos: 'Photos', apropos: 'À propos', contact: 'Contact' },
     accueil: 'Nadjidatie, retour à l’accueil', aller: 'Aller au contenu', menu: 'Menu', fermer: 'Fermer', principale: 'Navigation principale', langue: 'Langue du site', bas: 'Navigation de bas de page',
+    musique: 'Musique de fond', lancerMusique: 'Lancer la musique', couperMusique: 'Couper la musique',
   },
   hero: {
     titre: 'Créatrice UGC',

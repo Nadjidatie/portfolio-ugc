@@ -76,4 +76,5 @@ export const Revoir = () => <svg {...trait}><path d="M5 5v5h5M5.6 10a7.5 7.5 0 1
 export const Mail = () => <svg {...trait}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3.5 7l8.5 6l8.5-6" /></svg>
 export const Insta = () => <svg {...trait}><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><path d="M16.8 7.2v.01" /></svg>
 export const Vers = () => <svg {...trait}><path d="M4 12h15M13 6l6 6l-6 6" /></svg>
+export const Note = ({ active }) => <svg {...trait}><path d="M9 17.5V6l10-2v11.5" /><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor" /><circle cx="16.5" cy="15.5" r="2.5" fill="currentColor" />{!active && <path d="M3.5 3.5l17 17" />}</svg>
 export const Croix = () => <svg {...trait}><path d="M6 6l12 12M18 6L6 18" /></svg>

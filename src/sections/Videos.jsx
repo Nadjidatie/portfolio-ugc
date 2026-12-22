@@ -3,6 +3,7 @@ import { borne, gsap, ScrollTrigger, useAnim, useCalme } from '../anim.js'
 import { videos } from '../contenu/commun.js'
 import { useTextes } from '../contenu/langue.jsx'
 import { Lecteur } from '../Lecteur.jsx'
+import { videoEcoutee } from '../musique.js'
 import { Son } from '../Icones.jsx'
 
 // Chaque vidéo est un décor complet. En défilant, le décor suivant se déroule
@@ -38,11 +39,22 @@ export default function Videos() {
   }, [statique])
 
   useEffect(() => {
-    const o = new IntersectionObserver(([e]) => { setVisible(e.isIntersecting); if (!e.isIntersecting) setSon(null) })
+    const o = new IntersectionObserver(([e]) => { setVisible(e.isIntersecting); if (!e.isIntersecting) { setSon(null); videoEcoutee(false) } })
     o.observe(plateau.current)
     return () => o.disconnect()
   }, [])
   useEffect(() => { setSon((s) => (s === scene || statique ? s : null)) }, [scene, statique])
+  // La musique de fond se tait dès qu'une vidéo est écoutée, et revient quand cette vidéo quitte l'écran.
+  useEffect(() => { if (!statique) videoEcoutee(false) }, [scene, statique])
+  useEffect(() => {
+    if (son === null) return
+    videoEcoutee(true)
+    if (!statique) return
+    // Page sans animation : les vidéos se suivent, on surveille celle qui est écoutée.
+    const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) { setSon(null); videoEcoutee(false) } })
+    o.observe(ref.current.querySelectorAll('.scene-video')[son])
+    return () => o.disconnect()
+  }, [son, statique])
   useEffect(() => { ScrollTrigger.refresh() }, [statique])
 
   return (
