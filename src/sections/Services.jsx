@@ -22,7 +22,7 @@ export default function Services() {
           const actif = ouvert === i
           return (
             <li className={`le fond-${s.fond}${actif ? ' ouvert' : ''}`} key={s.id} style={{ '--i': i }} onPointerEnter={(e) => souris(e, i)}>
-              <h3><button type="button" aria-expanded={actif} aria-controls={`service-${s.id}`} onClick={() => setOuvert(i)}><span>{t.liste[s.id].titre}</span></button></h3>
+              <h3><button type="button" aria-expanded={actif} aria-controls={`service-${s.id}`} onClick={() => setOuvert(i)}><span>{t.liste[s.id].court ? <><i className="long">{t.liste[s.id].titre}</i><i className="court">{t.liste[s.id].court}</i></> : t.liste[s.id].titre}</span></button></h3>
               <div className="le-dedans" id={`service-${s.id}`} inert={!actif}>
                 <div className="le-image">{s.extrait ? <Extrait id={s.extrait} actif={actif} /> : <img src={`./photos/${s.photo}.webp`} alt="" loading="lazy" />}</div>
                 <p>{t.liste[s.id].texte}</p>

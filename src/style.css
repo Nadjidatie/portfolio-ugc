@@ -161,7 +161,11 @@ section[id], .ancre { scroll-margin-top: 0; }
 .le h3 span { position: absolute; left: 50%; bottom: 24px; writing-mode: vertical-rl; rotate: 180deg; translate: -50% 0; font-size: clamp(24px, 2.4vw, 42px); font-weight: 680; font-stretch: 78%; letter-spacing: -.025em; line-height: 1; white-space: nowrap; transition: opacity .25s; }
 .le.ouvert h3 span { writing-mode: horizontal-tb; rotate: 0deg; translate: 0; left: 24px; bottom: auto; top: 24px; font-size: clamp(32px, 3.7vw, 64px); animation: apparait .5s .3s backwards; }
 @keyframes apparait { from { opacity: 0; } }
-.le-dedans { position: absolute; inset: 104px 24px 24px; min-width: 380px; display: grid; grid-template-rows: 1fr auto; gap: 18px; opacity: 0; transition: opacity .2s; }
+/* Titre raccourci sur téléphone */
+.le h3 i { font-style: normal; }
+.le .court { display: none; }
+@media (max-width: 600px) { .le .court { display: inline; } .le .long { display: none; } }
+.le-dedans { position: absolute; inset: 104px 24px 24px; min-width: 310px; display: grid; grid-template-rows: 1fr auto; gap: 18px; opacity: 0; transition: opacity .2s; }
 .le.ouvert .le-dedans { opacity: 1; transition: opacity .45s .4s; }
 .le-image { min-height: 0; overflow: hidden; }
 .le-image > * { width: 100%; height: 100%; object-fit: cover; }
