@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { borne, gsap, ScrollTrigger, useAnim, useCalme } from '../anim.js'
+import { borne, gsap, ScrollTrigger, useAnim, useApproche, useCalme } from '../anim.js'
 import { videos } from '../contenu/commun.js'
 import { useTextes } from '../contenu/langue.jsx'
 import { Lecteur } from '../Lecteur.jsx'
@@ -13,6 +13,7 @@ export default function Videos() {
   const ref = useRef(null)
   const plateau = useRef(null)
   const statique = useCalme()
+  const approche = useApproche(ref)
   const [scene, setScene] = useState(0)
   const [visible, setVisible] = useState(false)
   const [son, setSon] = useState(null)
@@ -79,14 +80,14 @@ export default function Videos() {
                     <p>{x.texte}</p>
                     <button type="button" className="bouton" aria-pressed={son === i} onClick={() => setSon(son === i ? null : i)}><Son actif={son === i} />{son === i ? t.couper : t.son}</button>
                   </div>
-                  <div className="scene-video"><Lecteur id={v.id} nom={nom} actif={actif} proche={visible && (statique || Math.abs(scene - i) < 2)} son={son === i} onSon={(oui) => setSon(oui ? i : null)} /></div>
+                  <div className="scene-video"><Lecteur id={v.id} nom={nom} actif={actif} image={approche} proche={approche && (statique ? visible : Math.abs(scene - i) < 2)} son={son === i} onSon={(oui) => setSon(oui ? i : null)} /></div>
                 </div>
                 {i > 0 && <div className={`rouleau fond-${v.fond}`} aria-hidden="true" />}
               </article>
             )
           })}
           <ol className={`reperes sur-${videos[scene].fond}`} aria-label={t.choisir}>
-            {videos.map((v, i) => <li key={v.id}><a href={`#video-${i + 1}`} aria-current={scene === i || undefined} aria-label={`${t.video} ${i + 1}, ${t.liste[v.id].titre}`}><img src={`./videos/${v.id}.webp`} alt="" width="36" height="64" loading="lazy" /></a></li>)}
+            {videos.map((v, i) => <li key={v.id}><a href={`#video-${i + 1}`} aria-current={scene === i || undefined} aria-label={`${t.video} ${i + 1}, ${t.liste[v.id].titre}`}><img src={approche ? `./videos/${v.id}.webp` : undefined} alt="" width="36" height="64" loading="lazy" /></a></li>)}
           </ol>
         </div>
       </div>

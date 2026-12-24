@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { calme } from './anim.js'
+import { calme, film, useApproche } from './anim.js'
 import { Lecture, Revoir, Son } from './Icones.jsx'
 import { useTextes } from './contenu/langue.jsx'
 
@@ -14,7 +14,7 @@ const volumeReglable = (() => {
 
 // La vidéo tourne sans le son quand « actif » est vrai. La barre reste cachée :
 // elle apparaît au passage de la souris, au toucher ou au clavier.
-export function Lecteur({ id, nom, actif, proche, son, onSon }) {
+export function Lecteur({ id, nom, actif, proche, image, son, onSon }) {
   const t = useTextes().videos.lecteur
   const video = useRef(null)
   const choix = useRef(false) // pause demandée par la personne
@@ -66,10 +66,10 @@ export function Lecteur({ id, nom, actif, proche, son, onSon }) {
   }
 
   return (
-    <div className={`lecteur${touche || bloque ? ' barre' : ''}`} onPointerDown={(e) => { doigt.current = e.pointerType !== 'mouse' }}>
+    <div className={`lecteur${touche || bloque ? ' barre' : ''}`} style={{ backgroundImage: image ? `url(./videos/${id}.webp)` : undefined }} onPointerDown={(e) => { doigt.current = e.pointerType !== 'mouse' }}>
       <video
-        ref={video} src={proche ? `./videos/${id}.mp4` : undefined} poster={`./videos/${id}.webp`}
-        muted loop playsInline preload={proche ? 'metadata' : 'none'} aria-label={nom} width="720" height="1280"
+        ref={video} src={proche ? film('videos', id) : undefined}
+        muted loop playsInline preload={actif ? 'auto' : proche ? 'metadata' : 'none'} aria-label={nom} width="720" height="1280"
         onPlay={() => { setEnCours(true); if (!calme()) setBloque(false) }} onPause={() => setEnCours(false)}
         onLoadedMetadata={(e) => setDuree(e.target.duration)} onTimeUpdate={(e) => setTemps(e.target.currentTime)}
         onClick={surVideo}
@@ -99,8 +99,10 @@ export function Lecteur({ id, nom, actif, proche, son, onSon }) {
 }
 
 // Petit film décoratif, muet : il ne tourne que s'il est visible.
+// Son image d'attente est en fond : Safari efface trop tôt l'attribut poster et laisse un trou.
 export function Extrait({ id, actif = true, ...reste }) {
   const video = useRef(null)
+  const proche = useApproche(video)
   useEffect(() => {
     const v = video.current
     if (!actif || calme()) { v.pause(); return }
@@ -108,5 +110,5 @@ export function Extrait({ id, actif = true, ...reste }) {
     o.observe(v)
     return () => o.disconnect()
   }, [actif])
-  return <video ref={video} src={`./extraits/${id}.mp4`} poster={`./extraits/${id}.webp`} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} {...reste} />
+  return <video ref={video} src={film('extraits', id)} style={{ backgroundImage: proche ? `url(./extraits/${id}.webp)` : undefined }} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} {...reste} />
 }

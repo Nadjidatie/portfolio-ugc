@@ -17,7 +17,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./portrait-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./portrait-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./portrait-180.png" />
-    <link rel="preload" as="image" href="./photos/accueil-beige.webp" />
+    <link rel="preload" as="image" href="./photos/accueil-beige.webp" imagesrcset="./mobile/accueil-beige.webp 800w, ./photos/accueil-beige.webp 1400w" imagesizes="(max-width: 860px) 60vw, 36vw" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/node_modules/@fontsource/shrikhand/files/shrikhand-latin-400-normal.woff2" crossorigin />
   </head>
   <body>
     <div id="root"></div>

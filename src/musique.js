@@ -12,18 +12,13 @@ let pause = 0
 const abonnes = new Set()
 const prevenir = () => abonnes.forEach((f) => f())
 
-function charger() {
-  const a = new Audio('./musique.m4a')
-  a.loop = true
-  return a
-}
+const contexte = () => (ctx ??= new (window.AudioContext || window.webkitAudioContext)())
 function preparer() {
-  if (ctx) return
-  ctx = new (window.AudioContext || window.webkitAudioContext)()
-  gain = ctx.createGain()
+  if (gain) return
+  gain = contexte().createGain()
   gain.gain.value = 0
-  son ??= charger()
-  son.volume = 1
+  son = new Audio('./musique.m4a')
+  son.loop = true
   ctx.createMediaElementSource(son).connect(gain).connect(ctx.destination)
 }
 function volume(cible, duree) {
@@ -41,7 +36,7 @@ function appliquer() {
     // Le fondu ne commence que lorsque la musique joue vraiment.
     son.play().then(() => voulue && !video && !document.hidden && volume(NIVEAU, FONDU))
       .catch((e) => { if (e.name !== 'AbortError') voulue = false }).then(prevenir)
-  } else if (ctx) {
+  } else if (gain) {
     volume(0, 0.02) // arrêt immédiat : juste de quoi éviter un « clac »
     pause = setTimeout(() => son.pause(), 60)
   }
@@ -79,19 +74,11 @@ if (!coupee) {
   }
   gestes.forEach((g) => addEventListener(g, premier, true))
 
-  son = charger()
-  son.volume = 0
-  son.play().then(() => {
-    if (ctx) return // un geste est arrivé entre-temps
-    preparer()
-    ctx.resume().catch(() => {})
-    setTimeout(() => {
-      if (voulue || touchee) return
-      if (ctx.state !== 'running') return son.pause()
-      son.currentTime = 0
-      voulue = true
-      appliquer()
-    }, 250)
-  }).catch(() => {})
+  // Ordinateur : on demande au navigateur si le son est permis, sans rien télécharger tant qu'il dit non.
+  if (matchMedia('(hover: hover)').matches) addEventListener('load', () => setTimeout(() => {
+    if (voulue || touchee) return
+    contexte()
+    setTimeout(() => { if (!voulue && !touchee && ctx.state === 'running') { voulue = true; appliquer() } }, 250)
+  }, 600))
 }
 document.addEventListener('visibilitychange', appliquer)

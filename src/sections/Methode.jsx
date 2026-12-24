@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { borne, gsap, useAnim, useCalme } from '../anim.js'
+import { borne, gsap, useAnim, useApproche, useCalme } from '../anim.js'
 import { etapes } from '../contenu/commun.js'
 import { useTextes } from '../contenu/langue.jsx'
 
@@ -9,6 +9,7 @@ export default function Methode() {
   const ref = useRef(null)
   const film = useRef(null)
   const statique = useCalme()
+  const approche = useApproche(ref)
   const [etape, setEtape] = useState(0)
   useAnim(ref, () => {
     gsap.fromTo(film.current, { x: 0 }, {
@@ -32,7 +33,7 @@ export default function Methode() {
         <nav className="banc" aria-label={t.piste}>
           <ol className="film" ref={film}>
             {etapes.map((e, i) => (
-              <li key={i}><button type="button" className={`fond-${e.fond}`} aria-current={i === etape ? 'step' : undefined} onClick={() => aller(i)} onFocus={(ev) => ev.target.matches(':focus-visible') && aller(i)}><span>{t.etapes[i].court}</span><i style={{ backgroundImage: `url(./extraits/${e.film}.webp)` }} /></button></li>
+              <li key={i}><button type="button" className={`fond-${e.fond}`} aria-current={i === etape ? 'step' : undefined} onClick={() => aller(i)} onFocus={(ev) => ev.target.matches(':focus-visible') && aller(i)}><span>{t.etapes[i].court}</span><i style={{ backgroundImage: approche ? `url(./extraits/${e.film}.webp)` : undefined }} /></button></li>
             ))}
           </ol>
           <div className="tete" aria-hidden="true" />

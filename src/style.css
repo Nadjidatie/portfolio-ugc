@@ -119,7 +119,8 @@ section[id], .ancre { scroll-margin-top: 0; }
 .scene-titre { font: 400 min(18.4cqw, 230px)/1 var(--signature); letter-spacing: -.02em; margin: 0 0 .12em -.03em; }
 .produit { font-size: 1.3em; font-weight: 680; line-height: 1.25; }
 .scene-video { height: min(86vh, 900px); aspect-ratio: 9 / 16; }
-.lecteur { position: relative; height: 100%; overflow: hidden; background: var(--prune); }
+.lecteur { position: relative; height: 100%; overflow: hidden; background: var(--prune) center / cover; }
+video { background-position: center; background-size: cover; }
 .lecteur video { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
 .commandes { position: absolute; inset: auto 0 0; padding: 48px 16px 10px; color: #fff; background: linear-gradient(transparent, rgb(30 8 18 / .82)); pointer-events: none; opacity: 0; transition: opacity .25s; }
 .lecteur.barre .commandes, .lecteur:has(:focus-visible) .commandes { opacity: 1; }
@@ -292,7 +293,12 @@ figcaption span { font-size: .9em; }
 /* ── Musique de fond ── */
 .musique { position: fixed; z-index: 15; right: max(4px, calc(var(--bord) / 2 - 18px)); bottom: 14px; width: 36px; height: 36px; padding: 8px; background: var(--platre); color: var(--prune); transition: background-color .3s, color .3s; }
 .musique::before { content: ''; position: absolute; inset: -4px; }
-.musique:hover { background: var(--prune); color: #fff6f2; }
+/* Téléphone : comme l'en-tête, la note s'efface en descendant et revient en remontant */
+@media (max-width: 860px) {
+  .musique { transition: translate .5s cubic-bezier(.6, 0, .2, 1); }
+  .entete.cache ~ .musique:not(:focus-visible) { translate: 0 64px; }
+}
+@media (hover: hover) { .musique:hover { background: var(--prune); color: #fff6f2; } }
 .musique:focus-visible { outline: 3px solid var(--platre); outline-offset: 0; box-shadow: 0 0 0 6px var(--prune); }
 
 /* Changement de langue : la nouvelle page se déroule par-dessus l'ancienne */
@@ -361,7 +367,7 @@ figcaption span { font-size: .9em; }
 
   .methode { height: 380vh; }
   .methode-textes li { grid-template-columns: 1fr; align-content: center; }
-  .methode-textes h3 { font-size: min(18.5vw, 12svh); }
+  .methode-textes h3 { font-size: min(17vw, 12svh); }
   .film { width: 520vw; }
   .faq h2 { position: static; }
 

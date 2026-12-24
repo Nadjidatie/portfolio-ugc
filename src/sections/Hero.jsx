@@ -51,7 +51,7 @@ export default function Hero() {
       <div className="plateau">
         <div className="hero-fond" /><div className="hero-rouleau rouleau" aria-hidden="true" />
         <div className="hero-texte">
-          <div className="hero-photo"><img src={`./photos/${photoAccueil}.webp`} alt={t.hero.photo} width="1400" height="1867" fetchPriority="high" /></div>
+          <div className="hero-photo"><img src={`./photos/${photoAccueil}.webp`} srcSet={`./mobile/${photoAccueil}.webp 800w, ./photos/${photoAccueil}.webp 1400w`} sizes="(max-width: 860px) 60vw, 36vw" alt={t.hero.photo} width="1400" height="1867" fetchPriority="high" /></div>
           <div className="hero-bas">
             <h1>{t.hero.titre}</h1>
             <p>{t.hero.texte}</p>

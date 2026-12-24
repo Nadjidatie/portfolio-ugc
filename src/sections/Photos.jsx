@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { gsap, useAnim, useCalme, useLarge } from '../anim.js'
+import { gsap, useAnim, useApproche, useCalme, useLarge } from '../anim.js'
 import { enGrand, photos } from '../contenu/commun.js'
 import { useTextes } from '../contenu/langue.jsx'
 import { Croix, Vers } from '../Icones.jsx'
@@ -47,6 +47,7 @@ export default function Photos() {
   const rail = useRef(null)
   const large = useLarge()
   const statique = useCalme()
+  const approche = useApproche(ref, 2)
   const epingle = !statique
   const [index, setIndex] = useState(null)
 
@@ -87,7 +88,7 @@ export default function Photos() {
               return (
                 <li className={`cliche ${p.taille} ${p.place}`} key={p.id}>
                   <figure>
-                    <button type="button" onClick={() => setIndex(i)} aria-label={`${t.ouvrir}, ${x.titre}`}><img src={`./photos/${p.id}.webp`} alt={x.alt} width="900" height="1200" loading="lazy" /></button>
+                    <button type="button" onClick={() => setIndex(i)} aria-label={`${t.ouvrir}, ${x.titre}`}><img src={`./photos/${p.id}.webp`} alt={x.alt} width="900" height="1200" loading={approche ? 'eager' : 'lazy'} decoding="async" /></button>
                     <figcaption><strong>{x.titre}</strong>{x.details && <span>{x.details}</span>}</figcaption>
                   </figure>
                 </li>
